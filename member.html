@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Member Portal — Good Vibes Wellness</title>
+
+    <!-- Poppins: Regular (400) + Bold (700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logo" href="/" aria-label="Good Vibes Wellness Home">
+          <img
+            src="assets/GVWLogo-White.png"
+            alt="Good Vibes Wellness"
+            class="logo-image"
+          />
+        </a>
+
+        <div class="member-header-actions">
+          <div class="member-welcome">
+            <div class="member-label">Signed in as</div>
+            <div id="memberEmail" class="member-email">—</div>
+          </div>
+
+          <button id="logoutBtn" class="btn btn-primary" type="button">
+            Log out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="member-page">
+      <section class="member-sections">
+  <div class="container member-layout">
+    <!-- LEFT COLUMN -->
+    <aside class="member-col member-col-left">
+      <!-- Member greeting moved to top of left column -->
+      <section class="member-panel member-panel-hero member-greeting-panel">
+        <div class="member-greeting-header">
+          <div class="member-avatar" aria-label="Member profile image">
+            <!-- Placeholder image (swap later with real user image) -->
+            <img src="assets/avatar-placeholder.jpg" alt="" />
+          </div>
+
+          <h1 class="member-title" id="memberGreeting">Hello!</h1>
+        </div>
+      </section>
+
+      <!-- 0) Monthly Calendar (visual placeholder for now) -->
+      <section class="member-panel member-calendar">
+        <div class="member-calendar-header">
+          <h2 class="member-panel-title">Monthly Calendar</h2>
+          <div class="member-calendar-meta">
+            <button class="member-cal-nav" type="button" aria-label="Previous month">‹</button>
+            <div class="member-cal-month">February 2026</div>
+            <button class="member-cal-nav" type="button" aria-label="Next month">›</button>
+          </div>
+        </div>
+
+        <div class="member-calendar-grid" role="grid" aria-label="Calendar month view">
+          <!-- Weekday labels -->
+          <div class="member-cal-dow" role="row">
+            <div class="member-cal-dow-cell" role="columnheader">S</div>
+            <div class="member-cal-dow-cell" role="columnheader">M</div>
+            <div class="member-cal-dow-cell" role="columnheader">T</div>
+            <div class="member-cal-dow-cell" role="columnheader">W</div>
+            <div class="member-cal-dow-cell" role="columnheader">T</div>
+            <div class="member-cal-dow-cell" role="columnheader">F</div>
+            <div class="member-cal-dow-cell" role="columnheader">S</div>
+          </div>
+
+          <!-- Days (placeholder layout) -->
+          <div class="member-cal-days" role="rowgroup">
+            <!-- Leading blanks + 1..28 (simple placeholder; we’ll generate dynamically later) -->
+            <button class="member-cal-day is-muted" type="button" aria-label="Not in this month" disabled></button>
+            <button class="member-cal-day" type="button">1</button>
+            <button class="member-cal-day" type="button">2</button>
+            <button class="member-cal-day" type="button">3</button>
+            <button class="member-cal-day" type="button">4</button>
+            <button class="member-cal-day" type="button">5</button>
+            <button class="member-cal-day" type="button">6</button>
+
+            <button class="member-cal-day" type="button">7</button>
+            <button class="member-cal-day" type="button">8</button>
+            <button class="member-cal-day is-today" type="button" aria-current="date">9</button>
+            <button class="member-cal-day" type="button">10</button>
+            <button class="member-cal-day" type="button">11</button>
+            <button class="member-cal-day" type="button">12</button>
+            <button class="member-cal-day" type="button">13</button>
+
+            <button class="member-cal-day" type="button">14</button>
+            <button class="member-cal-day" type="button">15</button>
+            <button class="member-cal-day" type="button">16</button>
+            <button class="member-cal-day" type="button">17</button>
+            <button class="member-cal-day" type="button">18</button>
+            <button class="member-cal-day" type="button">19</button>
+            <button class="member-cal-day" type="button">20</button>
+
+            <button class="member-cal-day" type="button">21</button>
+            <button class="member-cal-day" type="button">22</button>
+            <button class="member-cal-day" type="button">23</button>
+            <button class="member-cal-day" type="button">24</button>
+            <button class="member-cal-day" type="button">25</button>
+            <button class="member-cal-day" type="button">26</button>
+            <button class="member-cal-day" type="button">27</button>
+
+            <button class="member-cal-day" type="button">28</button>
+            <button class="member-cal-day is-muted" type="button" aria-label="Not in this month" disabled></button>
+            <button class="member-cal-day is-muted" type="button" aria-label="Not in this month" disabled></button>
+            <button class="member-cal-day is-muted" type="button" aria-label="Not in this month" disabled></button>
+            <button class="member-cal-day is-muted" type="button" aria-label="Not in this month" disabled></button>
+            <button class="member-cal-day is-muted" type="button" aria-label="Not in this month" disabled></button>
+            <button class="member-cal-day is-muted" type="button" aria-label="Not in this month" disabled></button>
+          </div>
+        </div>
+
+        <p class="member-panel-text member-cal-note">
+          Placeholder: this will become interactive (workouts, streaks, check-ins)
+        </p>
+      </section>
+<!-- 1) Progress toward achievements -->
+      <section class="member-panel">
+        <h2 class="member-panel-title">Your Progress</h2>
+        <p class="member-panel-text">Placeholder for achievements, milestones, awards, streaks.</p>
+
+        <div class="member-progress">
+          <div class="member-progress-row">
+            <div class="member-progress-label">
+              <img class="member-progress-icon" src="assets/Award-1.png" alt="" aria-hidden="true" />
+              Weekly Consistency
+            </div>
+
+            <div class="member-progress-bar" aria-label="Weekly consistency progress">
+              <div class="member-progress-fill" style="width: 40%"></div>
+            </div>
+            <div class="member-progress-value">2/5</div>
+          </div>
+
+          <div class="member-progress-row">
+            <div class="member-progress-label">
+              <img class="member-progress-icon" src="assets/Award-3.png" alt="" aria-hidden="true" />
+              Winter 100
+            </div>
+            <div class="member-progress-bar" aria-label="Winter 100 progress">
+              <div class="member-progress-fill" style="width: 25%"></div>
+            </div>
+            <div class="member-progress-value">25%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2) Completed achievements (collapsible) -->
+      <section class="member-panel">
+        <details class="member-details">
+          <summary class="member-details-summary">
+            Completed Achievements
+            <span class="member-details-hint">Tap to expand</span>
+          </summary>
+
+          <ul class="member-awards" aria-label="Completed achievements">
+            <li>
+              <button
+                class="member-award-btn"
+                type="button"
+                data-award-title="7-Day Streak"
+                data-award-desc="Completed at least one workout per day for 7 consecutive days."
+              >
+                <img class="member-award-icon" src="assets/Award-1.png" alt="7-Day Streak award" />
+              </button>
+            </li>
+
+            <li>
+              <button
+                class="member-award-btn"
+                type="button"
+                data-award-title="Consistency Win"
+                data-award-desc="Completed 3 workouts in a single week."
+              >
+                <img class="member-award-icon" src="assets/Award-2.png" alt="Consistency award" />
+              </button>
+            </li>
+
+            <li>
+              <button
+                class="member-award-btn"
+                type="button"
+                data-award-title="Winter 100 — Week 1"
+                data-award-desc="Finished Week 1 of The Winter 100 challenge."
+              >
+                <img class="member-award-icon" src="assets/Award-3.png" alt="Winter 100 award" />
+              </button>
+            </li>
+
+            <li>
+              <button
+                class="member-award-btn"
+                type="button"
+                data-award-title="Early Bird"
+                data-award-desc="Completed a workout before 9am."
+              >
+                <img class="member-award-icon" src="assets/Award-4.png" alt="Early Bird award" />
+              </button>
+            </li>
+
+            <li>
+              <button
+                class="member-award-btn"
+                type="button"
+                data-award-title="Goal Crusher"
+                data-award-desc="Hit a personal milestone goal."
+              >
+                <img class="member-award-icon" src="assets/Award-5.png" alt="Goal award" />
+              </button>
+            </li>
+          </ul>
+
+        </details>
+      </section>
+
+      <!-- 3) Daily video (not the workout video) -->
+      <section class="member-panel">
+        <h2 class="member-panel-title">Daily Video</h2>
+        <p class="member-panel-text">Different from today’s workout. (Mindset / tips / update.)</p>
+
+        <div class="member-video-frame">
+          <video
+            class="member-video"
+            src="assets/HeroVideo.mp4"
+            controls
+            preload="metadata"
+            playsinline
+          ></video>
+        </div>
+
+      </section>
+
+      <!-- 4) Important community updates -->
+      <section class="member-panel">
+        <h2 class="member-panel-title">Community Updates</h2>
+        <ul class="member-list">
+          <li class="member-list-item">Live check-in this Thursday (placeholder)</li>
+          <li class="member-list-item">New recipe drop in the group (placeholder)</li>
+          <li class="member-list-item">Shoutouts posted in Community (placeholder)</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- RIGHT COLUMN (Tabbed) -->
+    <section class="member-col member-col-right">
+      <!-- News moved to top of right column -->
+      <div class="member-news-section" role="status" aria-live="polite">
+        <div class="member-news-ticker">
+          <div class="member-news-track">
+            <span class="member-news-item">
+              <strong>The Winter 100 is underway.</strong> &nbsp Download the tracker &nbsp
+              <a href="#" class="member-news-link">here</a>.
+            </span>
+
+            <!-- duplicate for seamless wrap -->
+            <span class="member-news-item">
+              <strong>The Winter 100 is underway.</strong> &nbsp Download the tracker &nbsp
+              <a href="#" class="member-news-link">here</a>.
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="member-right-surface">
+        <!-- Tabs -->
+        <div class="member-tabs-wrap">
+          <div class="member-tabs" role="tablist" aria-label="Wellness categories">
+            <button class="member-tab" type="button" role="tab" aria-selected="true" aria-controls="tab-physical" id="tabbtn-physical">
+              Physical Fitness
+            </button>
+
+            <button class="member-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-mental" id="tabbtn-mental" tabindex="-1">
+              Mental Health
+            </button>
+
+            <button class="member-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-nutrition" id="tabbtn-nutrition" tabindex="-1">
+              Diet &amp; Nutrition
+            </button>
+
+            <button class="member-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-sleep" id="tabbtn-sleep" tabindex="-1">
+              Sleep Hygiene
+            </button>
+
+            <button class="member-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-emotional" id="tabbtn-emotional" tabindex="-1">
+              Emotional Literacy
+            </button>
+
+          </div>
+        </div>
+
+        <!-- TAB PANEL: Physical Fitness (existing content moved inside) -->
+        <div class="member-tabpanel" role="tabpanel" id="tab-physical" aria-labelledby="tabbtn-physical">
+          <header class="member-section-header">
+            <h2 class="member-section-title">Physical Fitness</h2>
+            <p class="member-section-subtitle">Today’s movement + curated options.</p>
+          </header>
+
+          <section class="member-panel member-panel-hero">
+            <h3 class="member-panel-title">Today’s Workout</h3>
+            <p class="member-panel-text">Placeholder for today’s workout video embed.</p>
+
+            <div class="member-video-frame">
+              <video
+                class="member-video"
+                src="assets/HeroVideo.mp4"
+                controls
+                preload="metadata"
+                playsinline
+              ></video>
+            </div>
+          </section>
+
+          <section class="member-panel">
+            <h3 class="member-panel-title">Recommended for You</h3>
+            <p class="member-panel-text">Curated workouts (e.g., earlier this week).</p>
+
+            <div class="member-reco">
+              <button class="member-reco-item" type="button">
+                <div class="member-reco-title">Workout — Monday (placeholder)</div>
+                <div class="member-reco-meta">20 min • Strength</div>
+              </button>
+
+              <button class="member-reco-item" type="button">
+                <div class="member-reco-title">Workout — Wednesday (placeholder)</div>
+                <div class="member-reco-meta">15 min • Mobility</div>
+              </button>
+
+              <button class="member-reco-item" type="button">
+                <div class="member-reco-title">Workout — Friday (placeholder)</div>
+                <div class="member-reco-meta">25 min • Cardio</div>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB PANEL: Mental Health -->
+        <div class="member-tabpanel" role="tabpanel" id="tab-mental" aria-labelledby="tabbtn-mental" hidden>
+          <header class="member-section-header">
+            <h2 class="member-section-title">Mental Health</h2>
+            <p class="member-section-subtitle">Placeholder — we’ll build this next.</p>
+          </header>
+
+          <section class="member-panel">
+            <p class="member-panel-text">Content coming soon.</p>
+          </section>
+        </div>
+
+        <!-- TAB PANEL: Diet & Nutrition -->
+        <div class="member-tabpanel" role="tabpanel" id="tab-nutrition" aria-labelledby="tabbtn-nutrition" hidden>
+          <header class="member-section-header">
+            <h2 class="member-section-title">Diet &amp; Nutrition</h2>
+            <p class="member-section-subtitle">Placeholder — we’ll build this next.</p>
+          </header>
+
+          <section class="member-panel">
+            <p class="member-panel-text">Content coming soon.</p>
+          </section>
+        </div>
+
+        <!-- TAB PANEL: Sleep Hygiene -->
+        <div class="member-tabpanel" role="tabpanel" id="tab-sleep" aria-labelledby="tabbtn-sleep" hidden>
+          <header class="member-section-header">
+            <h2 class="member-section-title">Sleep Hygiene</h2>
+            <p class="member-section-subtitle">Placeholder — we’ll build this next.</p>
+          </header>
+
+          <section class="member-panel">
+            <p class="member-panel-text">Content coming soon.</p>
+          </section>
+        </div>
+
+        <!-- TAB PANEL: Emotional Literacy -->
+        <div class="member-tabpanel" role="tabpanel" id="tab-emotional" aria-labelledby="tabbtn-emotional" hidden>
+          <header class="member-section-header">
+            <h2 class="member-section-title">Emotional Literacy</h2>
+            <p class="member-section-subtitle">Placeholder — we’ll build this next.</p>
+          </header>
+
+          <section class="member-panel">
+            <p class="member-panel-text">Content coming soon.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+    </main>
+    <!-- Achievement popover (anchored to clicked award) -->
+    <div class="award-popover" id="awardPopover" hidden aria-hidden="true">
+      <div class="award-popover-card" role="dialog" aria-modal="false"
+           aria-labelledby="awardPopoverTitle" aria-describedby="awardPopoverDesc">
+        <button class="award-popover-close" type="button" aria-label="Close" data-award-close="button">✕</button>
+        <h3 class="award-popover-title" id="awardPopoverTitle">Achievement</h3>
+        <p class="award-popover-desc" id="awardPopoverDesc">Description</p>
+        <div class="award-popover-arrow" aria-hidden="true"></div>
+      </div>
+    </div>
+
+
+    <script src="app.js"></script>
+  </body>
+</html>

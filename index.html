@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Good Vibes Wellness</title>
+
+    <!-- Poppins: Regular (400) + Bold (700) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logo" href="/" aria-label="Good Vibes Wellness Home">
+          <img
+            src="assets/GVWLogo-White.png"
+            alt="Good Vibes Wellness"
+            class="logo-image"
+          />
+        </a>
+
+        <div class="header-actions">
+          <button
+            id="memberSignInBtn"
+            class="signin-btn"
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+          >
+            Member sign in
+          </button>
+
+          <div
+            id="signInPopover"
+            class="signin-popover"
+            role="dialog"
+            aria-label="Member sign in"
+            hidden
+          >
+            <form id="signInForm" class="signin-form" autocomplete="on">
+              <div class="form-title">Sign in</div>
+
+              <label class="field">
+                <span>Email</span>
+                <input
+                  id="signInEmail"
+                  type="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <span>Password</span>
+                <input
+                  id="signInPassword"
+                  type="password"
+                  placeholder="••••••••"
+                  required
+                />
+              </label>
+
+              <button class="btn btn-primary" type="submit">Sign in</button>
+              <div class="form-note">Prototype: no account checking.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="assets/HeroVideo.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay">
+        <div class="hero-overlay-text">Hello Good Vibes!</div>
+      </div>
+    </section>
+
+    <!-- Value Prop -->
+    <section class="value-prop" aria-label="Value proposition">
+      <div class="container">
+        <div class="value-prop-inner">
+          <div class="value-prop-top">
+            <h2 class="value-headline">Fitness that fits your day.</h2>
+            <p class="value-subheadline">
+              On-demand workouts, real community support, and simple progress you
+              can feel.
+            </p>
+          </div>
+
+          <ul class="value-list">
+            <li>On-demand workouts you can do at home</li>
+            <li>Programs that help you stay consistent</li>
+            <li>Supportive community to keep you going</li>
+            <li>Simple tracking for progress, goals, and milestones</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans -->
+    <section class="plans" aria-label="Membership plans">
+      <div class="container">
+        <h2 class="section-title">Join Good Vibes Wellness</h2>
+        <p class="section-subtitle">
+          Your first month is <strong>Plus Club</strong> — free. After that,
+          choose Standard or stay Plus Club.
+        </p>
+
+        <div class="plan-grid" role="list">
+          <!-- Standard (after trial) -->
+          <article
+            class="plan-card"
+            role="listitem"
+            aria-label="Standard after trial"
+          >
+            <div class="plan-header">
+              <h3 class="plan-title">Standard (after your free month)</h3>
+              <div class="plan-badge">Standard</div>
+            </div>
+
+            <p class="plan-details">
+              Auto-renews at <strong>$8.99/month</strong> after the trial. Prefer
+              annual? Upgrade to <strong>$89.99/year</strong>.
+            </p>
+
+            <ul class="plan-bullets">
+              <li>On-demand workouts</li>
+              <li>Community access</li>
+              <li>Core progress tracking</li>
+            </ul>
+
+            <div class="plan-cta">
+              <a class="btn btn-primary" href="/signin">
+                Start free month → Standard at $8.99/mo
+              </a>
+            </div>
+          </article>
+
+          <!-- Plus Club (after trial) -->
+          <article
+            class="plan-card plan-card-plus"
+            role="listitem"
+            aria-label="Plus Club after trial"
+          >
+            <div class="plan-header">
+              <h3 class="plan-title">Plus Club (after your free month)</h3>
+              <div class="plan-badge plan-badge-plus">Plus</div>
+            </div>
+
+            <p class="plan-details">
+              Auto-renews at <strong>$13.99/month</strong> after the trial.
+              Prefer annual? Upgrade to <strong>$129.99/year</strong>.
+            </p>
+
+            <ul class="plan-bullets">
+              <li>Everything in Standard</li>
+              <li>Additional Plus value</li>
+              <li>Premium experience</li>
+            </ul>
+
+            <div class="plan-cta">
+              <a class="btn btn-primary" href="/signin">
+                Start free month → Plus Club at $13.99/mo
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>

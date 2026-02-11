@@ -1,0 +1,1340 @@
+/* Base */
+:root {
+  --header-height: 50px;
+  --container-max: 1200px;
+  --btn-primary-bg: #5A1A33;
+  --btn-primary-text: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+h1{
+  line-height: 1em;
+}
+/* Layout */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  height: var(--header-height);
+  background: #213443;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.logo-image {
+  height: 28px; /* safe inside a 50px header */
+  width: auto;
+  display: block;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+
+  border: none;
+  border-radius: 14px;
+
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 8px 20px rgba(90, 26, 51, 0.35);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 5px 12px rgba(90, 26, 51, 0.32);
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid rgba(90, 26, 51, 0.35);
+  outline-offset: 2px;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: calc(100vh - var(--header-height));
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hero-overlay-text {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+
+  font-size: 64px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 30px 80px rgba(0, 0, 0, 0.75),
+    0 60px 140px rgba(0, 0, 0, 0.6);
+}
+
+.hero-overlay-text::before {
+  content: "";
+  position: absolute;
+  inset: -140px -260px; /* big diffuse area */
+  background: rgba(0, 0, 0, 0.75);
+  filter: blur(90px);
+  border-radius: 999px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Value Prop (Updated 2026 styling) */
+.value-prop {
+  background: linear-gradient(to bottom, #fad147 0%, #eda440 100%);
+  padding: 44px 0;
+}
+
+.value-prop-inner {
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 22px;
+  padding: 26px 18px;
+
+  background: linear-gradient(to bottom, #125977 0%, #213443 100%);
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+
+  text-align: center;
+}
+
+/* subtle highlight sweep (no radial) */
+.value-prop-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 209, 71, 0.22) 0%,
+    rgba(250, 209, 71, 0.12) 25%,
+    rgba(18, 89, 119, 0.1) 55%,
+    rgba(33, 52, 67, 0.22) 100%
+  );
+  pointer-events: none;
+}
+
+.value-prop-top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.value-headline {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.05;
+  font-size: clamp(26px, 3.2vw, 42px);
+}
+
+.value-subheadline {
+  margin: 0 auto;
+  max-width: 70ch;
+
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+}
+
+.value-list {
+  position: relative;
+  z-index: 1;
+
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+
+  display: grid;
+  gap: 10px;
+  max-width: 880px;
+  justify-items: center;
+}
+
+.value-list li {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 10px;
+  align-items: start;
+
+  padding: 12px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.value-list li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: #fad147;
+  box-shadow: 0 0 0 4px rgba(250, 209, 71, 0.18);
+}
+
+/* Plans (Updated 2026 styling) */
+.plans {
+  width: 100%;
+  padding: 56px 0 64px;
+
+  background: linear-gradient(to bottom, #125977 0%, #213443 100%);
+  color: #ffffff;
+}
+
+.plans .section-title,
+.plans .section-subtitle {
+  text-align: center;
+}
+
+.plans .section-title {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 34px);
+  letter-spacing: -0.4px;
+  line-height: 1.1;
+}
+
+.plans .section-subtitle {
+  margin: 10px auto 22px;
+  max-width: 70ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.plan-card {
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 22px;
+  padding: 20px 18px;
+
+  background: linear-gradient(to bottom, #fad147 0%, #eda440 100%);
+  color: #213443;
+
+  border: 1px solid rgba(33, 52, 67, 0.18);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+}
+
+/* Subtle vertical sheen (no radial) */
+.plan-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.1) 30%,
+    rgba(33, 52, 67, 0.06) 70%,
+    rgba(33, 52, 67, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.plan-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.plan-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.plan-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.plan-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+
+  background: rgba(33, 52, 67, 0.12);
+  border: 1px solid rgba(33, 52, 67, 0.18);
+  color: #213443;
+}
+
+.plan-badge-plus {
+  background: rgba(18, 89, 119, 0.14);
+  border-color: rgba(18, 89, 119, 0.22);
+  color: #125977;
+}
+
+.plan-details {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(33, 52, 67, 0.88);
+}
+
+.plan-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.plans .btn-primary {
+  color: #ffffff;
+}
+
+.plans .btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.plan-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: grid;
+  gap: 10px;
+}
+
+.plan-bullets li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 10px;
+  align-items: start;
+
+  padding: 12px;
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(33, 52, 67, 0.12);
+
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(33, 52, 67, 0.92);
+}
+
+.plan-bullets li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: #213443;
+  box-shadow: 0 0 0 4px rgba(33, 52, 67, 0.12);
+}
+
+/* Member Page (Prototype) */
+.member-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.member-welcome {
+  color: rgba(255, 255, 255, 0.9);
+  text-align: right;
+  line-height: 1.1;
+}
+
+.member-label {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.member-email {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.member-page {
+  min-height: calc(100vh - var(--header-height));
+  padding: 40px 0 60px;
+
+  background: linear-gradient(to bottom, #125977 0%, #213443 100%);
+  color: #ffffff;
+}
+
+.member-hero {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.member-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 40px);
+}
+
+/* Sign-in button + popover */
+.header-actions {
+  position: relative;
+}
+
+.signin-btn {
+  margin: 0;
+  padding: 6px 8px;
+
+  background: none;
+  border: none;
+
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+.signin-btn:hover,
+.signin-btn:focus {
+  text-decoration: underline;
+}
+
+.signin-btn:focus {
+  outline: none;
+}
+
+.signin-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 9999;
+
+  width: 280px;
+  padding: 12px;
+
+  background: #ffffff;
+  border: 1px solid #cccccc;
+}
+/* Member News Section (ticker-style) */
+.member-news-section {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #5b1b2a; /* burgundy */
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.member-news-label {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  /* warm accent pill (matches your yellow/orange surfaces) */
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(250, 209, 71, 0.18); /* #FAD147 tint */
+  color: #FAD147;
+  border: 1px solid rgba(250, 209, 71, 0.35);
+  margin-bottom: 10px;
+}
+
+.member-news-ticker {
+  position: relative;
+  overflow: hidden;       /* critical: clip the track */
+  width: 100%;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.member-news-track {
+  display: flex;
+  white-space: nowrap;
+  gap: 0;                 /* critical */
+  will-change: transform;
+
+  /* IMPORTANT: remove CSS animation; JS will drive it */
+  animation: none !important;
+}
+
+.member-news-item {
+  display: inline-flex;
+  align-items: center;
+
+  /* CRITICAL: spacing belongs INSIDE each item */
+  padding-right: 48px;
+
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+}
+
+.member-news-item strong {
+  color: #fff;
+}
+
+.member-news-link {
+  color: #FAD147;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.member-news-link:hover {
+  opacity: 0.9;
+}
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .member-news-track {
+    animation: none;
+  }
+}
+
+/* Screen-reader helper (if you don't already have one) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Member layout: two columns */
+.member-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.member-layout {
+  --left-col: 0.7fr;
+  --right-col: 1.4fr;
+}
+
+@media (min-width: 1024px) {
+  .member-layout {
+    grid-template-columns: var(--left-col) var(--right-col);
+  }
+}
+
+.member-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Panels (reuse your existing card look, but distinct) */
+.member-panel {
+  border-radius: 18px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.member-panel-hero {
+  padding: 18px;
+}
+
+.member-panel-title {
+  font-weight: 700;
+  margin: 0 0 6px 0;
+}
+
+.member-panel-text {
+  margin: 0 0 12px 0;
+  opacity: 0.9;
+}
+
+/* Collapsible */
+.member-details {
+  border-radius: 18px;
+}
+
+.member-details-summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.member-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.member-details-hint {
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Lists */
+.member-list {
+  margin: 12px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.member-list-item {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Progress bars */
+.member-progress {
+  display: grid;
+  gap: 12px;
+}
+
+.member-progress-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 52px;
+  gap: 10px;
+  align-items: center;
+}
+
+.member-progress-label {
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+.member-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.member-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(250, 209, 71, 0.85); /* uses your yellow */
+}
+
+.member-progress-value {
+  text-align: right;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* Video frame placeholder */
+.member-video-frame {
+  border-radius: 16px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Right column section header */
+.member-section-header {
+  padding: 10px 2px 2px;
+}
+
+.member-section-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.member-section-subtitle {
+  margin: 6px 0 0 0;
+  opacity: 0.9;
+}
+
+/* Recommended list */
+.member-reco {
+  display: grid;
+  gap: 10px;
+}
+
+.member-reco-item {
+  text-align: left;
+  width: 100%;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.member-reco-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.member-reco-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.member-reco-meta {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.member-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: #000;
+}
+/* Ensure member page text is readable on dark surfaces */
+.member-page {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Panels inherit white text */
+.member-panel,
+.member-panel * {
+  color: inherit;
+}
+/* Details / summary text */
+.member-details-summary {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* List items */
+.member-list-item {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Section subtitles */
+.member-section-subtitle,
+.member-panel-text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Video element fallback text / controls */
+.member-video {
+  color: #fff;
+}
+/* Right column: Physical Fitness area */
+.member-col-right {
+  position: relative;
+  padding: 0 0 0 0; /* keep your current inset behavior */
+  background: transparent;
+  border-radius: 22px;
+}
+
+.member-col-right > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Panels inside the right column */
+.member-col-right .member-panel {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+/* Right column text tuning */
+.member-col-right {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.member-col-right .member-panel-text,
+.member-col-right .member-section-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+.member-section-header {
+  padding: 4px 2px 10px;
+}
+
+.member-section-title {
+  color: #ffffff;
+}
+
+.member-section-subtitle {
+  max-width: 420px;
+}
+/* Right column header contrast block */
+.member-col-right .member-section-header {
+  background: #213443;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 6px;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.member-col-right .member-section-title {
+  color: #ffffff;
+}
+
+.member-col-right .member-section-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+.member-col-right .member-section-header {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+/* Segmented tab bar (flush edges, divider lines) */
+.member-tabs {
+  display: flex;
+  flex-wrap: nowrap;              /* keeps it feeling like a nav bar */
+  overflow-x: auto;               /* if it doesn’t fit, it scrolls horizontally */
+  -webkit-overflow-scrolling: touch;
+
+  gap: 0;
+  margin: 0 0 16px 0; /* keep bottom spacing only */
+  padding: 0;
+
+  border-radius: 16px;
+
+  /* subtle "nav bar" shell that isn't a dark box */
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(33, 52, 67, 0.22);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+/* optional: hide scrollbar (keeps it clean) */
+.member-tabs::-webkit-scrollbar { height: 0; }
+.member-tabs { scrollbar-width: none; }
+
+.member-tab {
+  appearance: none;
+  border: 0;
+  background: #5A1A33;            /* burgundy default */
+  color: #ffffff;
+
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+
+  padding: 12px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  /* flush segmented look */
+  border-radius: 0;
+  flex: 0 0 auto;
+
+  /* divider line between items */
+  position: relative;
+}
+
+/* divider between tabs (works even when selected) */
+.member-tab:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  right: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* rounded ends on the whole group */
+.member-tab:first-child {
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+.member-tab:last-child {
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+/* hover/active stays subtle (so it feels like nav, not buttons) */
+.member-tab:hover { filter: brightness(1.08); }
+.member-tab:active { filter: brightness(0.98); }
+
+/* SELECTED TAB = DARK BLUE */
+.member-tab[aria-selected="true"] {
+  background: #213443;
+  color: #ffffff;
+}
+
+/* focus */
+.member-tab:focus-visible {
+  outline: 3px solid rgba(250, 209, 71, 0.45);
+  outline-offset: 2px;
+}
+
+
+.member-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* Grid must allow children to shrink (prevents right side from stealing width) */
+.member-layout > .member-col,
+.member-layout > aside.member-col,
+.member-layout > section.member-col {
+  min-width: 0;
+}
+.member-tabpanel[hidden] {
+  display: none !important;
+}
+/* Monthly Calendar (left column) */
+.member-calendar {
+  padding: 16px;
+}
+
+.member-calendar-header {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.member-calendar-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.member-cal-month {
+  font-weight: 700;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+.member-cal-nav {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.member-cal-nav:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.member-calendar-grid {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.member-cal-dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.member-cal-dow-cell {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 10px 0;
+  opacity: 0.85;
+}
+
+.member-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.member-cal-day {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+
+  padding: 12px 0;
+  text-align: center;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12px;
+
+  cursor: pointer;
+  position: relative;
+
+  /* subtle grid lines */
+  box-shadow:
+    inset 0 -1px rgba(255, 255, 255, 0.06),
+    inset -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.member-cal-day:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.member-cal-day.is-muted {
+  opacity: 0.0;      /* keeps grid alignment without visual clutter */
+  cursor: default;
+}
+
+.member-cal-day.is-today {
+  background: rgba(250, 209, 71, 0.18);
+  color: #ffffff;
+}
+
+.member-cal-day.is-today::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(250, 209, 71, 0.55);
+  pointer-events: none;
+}
+
+.member-cal-note {
+  margin-top: 12px;
+  font-size: 12px;
+  opacity: 0.82;
+}
+.member-greeting-panel .member-title {
+  margin: 0;
+}
+.member-col-right .member-news-section {
+  margin: 0 0 0 0;
+}
+.member-right-surface {
+  position: relative;
+  padding: 0px 18px 18px 18px;
+  border-radius: 22px;
+}
+
+/* Yellow surface that starts LOWER than the tabs (like before) */
+.member-right-surface::before {
+  content: "";
+  position: absolute;
+
+  top: 28px;             /* <-- “halfway down” feel from the tabs */
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background: linear-gradient(180deg, #FAD147 0%, #EDA440 100%);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Ensure tabs + panels render above the yellow surface */
+.member-right-surface > * {
+  position: relative;
+  z-index: 1;
+}
+/* Greeting panel layout */
+.member-greeting-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Avatar circle */
+.member-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(250, 209, 71, 0.45); /* subtle brand accent */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+
+  flex-shrink: 0;
+}
+
+.member-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Adjust greeting text alignment */
+.member-greeting-panel .member-title {
+  margin: 0;
+}
+/* Center the whole tab bar regardless of tab count */
+.member-tabs-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Tab bar should hug its content (fixes “white overlay” length) */
+.member-tabs {
+  display: inline-flex;            /* instead of flex */
+  width: fit-content;              /* bar becomes the length of the tabs */
+  max-width: 100%;                 /* never exceed column width */
+  overflow-x: auto;                /* still scrolls if too many tabs */
+  -webkit-overflow-scrolling: touch;
+
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 0 0 16px 0;
+  padding: 0;
+
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14); /* the “white overlay” */
+  border: 1px solid rgba(33, 52, 67, 0.22);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+/* Keep it clean */
+.member-tabs::-webkit-scrollbar { height: 0; }
+.member-tabs { scrollbar-width: none; }
+/* Completed Achievements: award icon grid */
+.member-awards {
+  margin: 12px 0 0 0;
+  padding: 0;
+  list-style: none;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 420px) {
+  .member-awards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.member-award-btn {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.06);
+
+  display: grid;
+  place-items: center;
+
+  cursor: pointer;
+  padding: 10px;
+  transition: transform 0.12s ease, filter 0.12s ease, background 0.12s ease;
+}
+
+.member-award-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.member-award-btn:active {
+  transform: translateY(0);
+}
+
+.member-award-btn:focus-visible {
+  outline: 3px solid rgba(250, 209, 71, 0.45);
+  outline-offset: 2px;
+}
+
+.member-award-icon {
+  width: 100%;
+  height: 100%;
+  max-width: 44px; /* mini size */
+  max-height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Award popover (anchored tooltip) */
+.award-popover[hidden] { display: none !important; }
+
+.award-popover {
+  position: fixed;   /* anchor to viewport; we’ll place it using JS */
+  inset: auto;
+  z-index: 99999;
+  pointer-events: none; /* container ignores clicks; card handles them */
+}
+
+.award-popover-card {
+  pointer-events: auto;
+
+  width: min(320px, calc(100vw - 24px));
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+
+  background: #5A1A33;
+  color: rgba(255, 255, 255, 0.95);
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+
+  position: relative;
+}
+
+.award-popover-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+
+  cursor: pointer;
+}
+
+.award-popover-close:hover { background: rgba(255, 255, 255, 0.12); }
+
+.award-popover-title {
+  margin: 0 34px 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.award-popover-desc {
+  margin: 0;
+  line-height: 1.45;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+/* Little arrow pointing down to the icon */
+.award-popover-arrow {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%) rotate(45deg);
+
+  width: 16px;
+  height: 16px;
+
+  background: #5A1A33;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.member-progress-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.member-progress-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+/* Ensure fr columns can actually shrink below content min-size */
+@media (min-width: 1024px) {
+  .member-layout {
+    grid-template-columns: minmax(0, var(--left-col)) minmax(0, var(--right-col));
+  }
+}
+
+
+/* Breakpoints */
+/* >= 768px */
+@media (min-width: 768px) {
+  .value-prop {
+    padding: 56px 0;
+  }
+
+  .value-prop-inner {
+    padding: 30px 26px;
+  }
+
+  .plan-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .plan-card {
+    padding: 24px 22px;
+  }
+}
+
+/* >= 1024px */
+@media (min-width: 1024px) {
+  .plan-grid {
+    gap: 18px;
+  }
+}
+
+/* >= 1280px */
+@media (min-width: 1280px) {}
+
+/* >= 1536px */
+@media (min-width: 1536px) {}
